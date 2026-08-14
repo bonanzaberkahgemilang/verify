@@ -12,7 +12,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   routeRules: {
-    '/': { prerender: true }
+    '/user': { prerender: false, ssr: true }
   },
 
   compatibilityDate: '2026-06-30',
