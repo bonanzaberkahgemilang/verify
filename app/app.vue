@@ -20,7 +20,7 @@ useHead({
 
     <UFooter>
       <template #default>
-        <p class="text-muted text-sm">Copyright Bonanza Berkah Gemilang © {{ new Date().getFullYear() }}</p>
+        <p class="text-muted text-sm">Copyright Bonanza Berkah Gemilang 🇮🇩 © {{ new Date().getFullYear() }}</p>
       </template>
     </UFooter>
   </UApp>

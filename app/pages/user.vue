@@ -80,49 +80,58 @@ async function onSubmit(payload: FormSubmitEvent<Schema>) {
       />
     </UPageCard>
 
-    <UPageCard v-else class="flex justify-center items-center w-full max-w-md">
-      <template #header>
-        <div class="flex flex-col tems-center justify-center text-center gap-2 w-full m-auto self-stretch">
-          <UAvatar
-            :src="employee.photo"
-            :alt="employee.name"
-            class="mx-auto"
-            size="3xl" 
-            :ui="{root: 'size-40', image: 'size-40 rounded-lg object-cover object-top'}"
-          />
-  
-          <h1 class="text-2xl font-bold">Hi, {{ employee.name }}👋</h1>
-          <h2 class="font-semibold">{{ employee.company }}</h2>
-        </div>
-      </template>
-
-      <div class="space-y-2 text-sm">
-        <p><span class="font-medium">ID:</span> {{ employee.id }}</p>
-        <p><span class="font-medium">Position:</span> {{ employee.position }}</p>
-        <p><span class="font-medium">Phone:</span> {{ employee.phone }}</p>
-      </div>
-
-      <div class="w-full">
-        <UButton
-          :to="`/files/${employee.id}.pdf`"
-          target="_blank"
-          download
-          icon="i-lucide-download"
-          label="Download PDF"
-          color="neutral"
-          variant="subtle"
-          block
-          class="mt-4"
-        />
-      </div>
-
-      <UAlert
-        class="mt-4"
-        color="success"
-        variant="subtle"
-        icon="i-heroicons-check-badge"
-        :description="employee.message"
+    <div v-else class="relative flex items-center justify-center min-h-screen p-4 overflow-hidden">
+      <img
+        src="/photos/logo.webp"
+        alt=""
+        class="absolute inset-0 h-screen object-contain opacity-10 pointer-events-none select-none z-50"
       />
-    </UPageCard>
+
+      <UPageCard class="flex justify-center items-center w-full max-w-sm">
+        <template #header>
+          <div class="flex flex-col items-center justify-center text-center gap-2 w-full m-auto self-stretch">
+            <UAvatar
+              :src="employee.photo"
+              :alt="employee.name"
+              class="mx-auto"
+              size="3xl" 
+              :ui="{root: 'size-40', image: 'size-40 rounded-lg object-cover object-top'}"
+            />
+    
+            <h1 class="text-2xl font-bold">Hi, {{ employee.name }}👋</h1>
+            <h2 class="font-semibold">{{ employee.company }}</h2>
+          </div>
+        </template>
+  
+        <div class="space-y-2 text-sm">
+          <p><span class="font-medium">ID:</span> {{ employee.id }}</p>
+          <p><span class="font-medium">Position:</span> {{ employee.position }}</p>
+          <p><span class="font-medium">Phone:</span> {{ employee.phone }}</p>
+        </div>
+  
+        <div class="w-full" v-if="employee.id != 11000003">
+          <UButton
+            :to="`/files/${employee.id}.pdf`"
+            target="_blank"
+            download
+            icon="i-lucide-download"
+            label="Download PDF"
+            color="neutral"
+            variant="subtle"
+            block
+            class="mt-4"
+          />
+        </div>
+  
+        <UAlert
+          v-if="employee.id != 11000003"
+          class="mt-4"
+          color="success"
+          variant="subtle"
+          icon="i-heroicons-check-badge"
+          :description="employee.message"
+        />
+      </UPageCard>
+    </div>
   </div>
 </template>

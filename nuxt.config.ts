@@ -30,4 +30,8 @@ export default defineNuxtConfig({
     supabaseUrl: process.env.SUPABASE_URL,
     supabaseServiceKey: process.env.SUPABASE_SECRET_KEY,
   },
+
+  // ui: {
+  //   colorMode: false,
+  // },
 })
