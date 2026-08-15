@@ -102,6 +102,20 @@ async function onSubmit(payload: FormSubmitEvent<Schema>) {
         <p><span class="font-medium">Phone:</span> {{ employee.phone }}</p>
       </div>
 
+      <div class="w-full">
+        <UButton
+          :to="`/files/${employee.id}.pdf`"
+          target="_blank"
+          download
+          icon="i-lucide-download"
+          label="Download PDF"
+          color="neutral"
+          variant="subtle"
+          block
+          class="mt-4"
+        />
+      </div>
+
       <UAlert
         class="mt-4"
         color="success"
